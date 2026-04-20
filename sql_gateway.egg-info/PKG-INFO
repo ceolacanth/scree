@@ -1,0 +1,28 @@
+Metadata-Version: 2.4
+Name: sql-gateway
+Version: 0.1.0
+Summary: A MySQL-compatible gateway that translates queries to DuckDB, Databricks, and other backends with caching and aggregate optimization
+License: MIT
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: mysql-mimic>=3.0
+Requires-Dist: sqlglot>=23.0
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: click>=8.1
+Requires-Dist: cachetools>=5.3
+Requires-Dist: anyio>=4.0
+Requires-Dist: msgpack>=1.0
+Provides-Extra: redis
+Requires-Dist: redis>=5.0; extra == "redis"
+Provides-Extra: duckdb
+Requires-Dist: duckdb>=0.10; extra == "duckdb"
+Provides-Extra: databricks
+Requires-Dist: databricks-sql-connector>=3.0; extra == "databricks"
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.23; extra == "dev"
+Requires-Dist: pytest-cov>=4.0; extra == "dev"
+Requires-Dist: ruff>=0.4; extra == "dev"
+Requires-Dist: duckdb>=0.10; extra == "dev"
+Provides-Extra: all
+Requires-Dist: sql-gateway[databricks,duckdb,redis]; extra == "all"

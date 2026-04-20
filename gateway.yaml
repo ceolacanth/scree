@@ -1,0 +1,73 @@
+# sql-gateway configuration
+# Copy this file and edit for your environment.
+
+# ── Server ─────────────────────────────────────────────────────────────────
+server:
+  host: "0.0.0.0"
+  port: 3306
+  max_connections: 100
+
+log_level: INFO
+
+# ── Backends ────────────────────────────────────────────────────────────────
+# The first entry is used as the default backend.
+
+backends:
+  # Option 1 — Local DuckDB (great for development / testing)
+  - type: duckdb
+    name: default
+    params:
+      database: ":memory:"     # or a file path, e.g. "./warehouse.duckdb"
+      read_only: false
+
+  # Option 2 — Databricks SQL Warehouse (comment out the DuckDB block above)
+  # - type: databricks
+  #   name: default
+  #   params:
+  #     server_hostname: "adb-xxxxxxxxxxxxxxxx.xx.azuredatabricks.net"
+  #     http_path: "/sql/1.0/warehouses/xxxxxxxxxxxxxxxx"
+  #     access_token: "dapixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  #     catalog: "main"
+  #     schema: "default"
+
+  # Option 3 — Custom plugin backend
+  # - type: plugin
+  #   name: my_custom
+  #   plugin_class: "mycompany.gateways.MyDatabase"
+  #   params:
+  #     host: db.internal
+  #     port: 9000
+
+default_backend: default
+
+# ── Cache ───────────────────────────────────────────────────────────────────
+cache:
+  enabled: true
+  backend: memory          # "memory" | "redis" | "both"
+  ttl_seconds: 300         # 5 minutes
+  max_memory_entries: 1000
+
+  # Redis connection (only used when backend is "redis" or "both")
+  redis_url: "redis://localhost:6379/0"
+
+  # Statement prefixes that are NEVER cached
+  no_cache_prefixes:
+    - INSERT
+    - UPDATE
+    - DELETE
+    - CREATE
+    - DROP
+    - ALTER
+
+# ── Aggregates ──────────────────────────────────────────────────────────────
+aggregates:
+  enabled: true
+
+  # Minimum times a query shape must be seen before suggesting an aggregate
+  min_query_count: 5
+
+  # Where to persist aggregate registry state between restarts
+  state_dir: "./aggregate_state"
+
+  # Automatically rewrite queries to use known active aggregates
+  auto_rewrite: true

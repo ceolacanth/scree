@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql-gateway"
+version = "0.1.0"
+description = "A MySQL-compatible gateway that translates queries to DuckDB, Databricks, and other backends with caching and aggregate optimization"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+dependencies = [
+    # MySQL wire-protocol server
+    "mysql-mimic>=3.0",
+    # SQL parsing and dialect translation
+    "sqlglot>=23.0",
+    # Configuration
+    "pyyaml>=6.0",
+    # CLI
+    "click>=8.1",
+    # In-memory cache with TTL
+    "cachetools>=5.3",
+    # Async helpers
+    "anyio>=4.0",
+    # Serialisation (result sets)
+    "msgpack>=1.0",
+]
+
+[project.optional-dependencies]
+redis = ["redis>=5.0"]
+duckdb = ["duckdb>=0.10"]
+databricks = ["databricks-sql-connector>=3.0"]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+    "duckdb>=0.10",
+]
+all = [
+    "sql-gateway[redis,duckdb,databricks]",
+]
+
+[project.scripts]
+sql-gateway = "sql_gateway.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sql_gateway*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

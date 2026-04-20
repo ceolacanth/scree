@@ -1,0 +1,2 @@
+[console_scripts]
+sql-gateway = sql_gateway.cli:main
